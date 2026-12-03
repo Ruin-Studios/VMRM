@@ -48,8 +48,7 @@ const extraFile = opt["extra-config"] ? JSON.parse(readFileSync(opt["extra-confi
 const version = extraFile.version ?? conf.version;
 if (!extraFile.version && (cargo !== version || pkg !== version)) fail(`versions differ: tauri.conf.json ${version}, Cargo.toml ${cargo}, package.json ${pkg}`);
 
-const endpoint = opt["endpoint"] ?? `https://github.com/${repo}/releases/latest/download/latest.json`;
-const downloadBase = opt["download-base"] ?? `https://github.com/${repo}/releases/download/v${version}`;
+const endpoint = opt["endpoint"] ?? `https://raw.githubusercontent.com/${repo}/main/latest.json`;
 let extra = {
     bundle: { createUpdaterArtifacts: true },
     plugins: { updater: { pubkey, endpoints: [endpoint], windows: { installMode: "passive" } } }
@@ -67,19 +66,15 @@ const target = process.env.CARGO_TARGET_DIR ? resolve(process.env.CARGO_TARGET_D
 const nsis = join(target, "release", "bundle", "nsis");
 const setup = readdirSync(nsis).find(f => f.endsWith("-setup.exe") && f.includes(`_${version}_`));
 if (!setup || !existsSync(join(nsis, setup + ".sig"))) fail("installer or signature not found in " + nsis);
-const signature = readFileSync(join(nsis, setup + ".sig"), "utf8").trim();
-
 const out = opt["out"] ? resolve(opt["out"]) : join(ROOT, "release", version);
 mkdirSync(out, { recursive: true });
 copyFileSync(join(nsis, setup), join(out, setup));
-const latest = {
-    version,
-    notes: opt["notes"] ?? "",
-    pub_date: new Date().toISOString(),
-    platforms: { "windows-x86_64": { signature, url: `${downloadBase}/${encodeURIComponent(setup)}` } }
-};
-writeFileSync(join(out, "latest.json"), JSON.stringify(latest, null, 2) + "\n");
+copyFileSync(join(nsis, setup + ".sig"), join(out, setup + ".sig"));
+copyFileSync(join(TAURI, "THIRD_PARTY_NOTICES.txt"), join(out, "THIRD_PARTY_NOTICES.txt"));
 
-console.log(`\nrelease files: ${out}`);
+console.log(`
+release files: ${out}`);
 for (const f of readdirSync(out)) console.log("  " + f);
-if (repo) console.log(`\nupload to https://github.com/${repo}/releases/new with tag v${version}:\n  ${setup}\n  latest.json`);
+console.log(`
+upload ${setup}, then run:
+  node scripts/latest.mjs --url "<download url of the uploaded installer>" --notes "<changes>"`);
