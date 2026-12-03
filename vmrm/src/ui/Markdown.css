@@ -1,0 +1,50 @@
+.markdown {
+    padding: 4px 16px 16px;
+    font-size: 13px;
+    font-weight: 100;
+    line-height: 1.6;
+    user-select: text;
+    word-break: break-word;
+}
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 {
+    font-weight: 400;
+    color: var(--stressText);
+    margin: 16px 0 6px;
+}
+.markdown h1 { font-size: 20px; padding-bottom: 4px; border-bottom: 1px solid var(--subBorder); }
+.markdown h2 { font-size: 16px; padding-bottom: 3px; border-bottom: 1px solid var(--subBorder); }
+.markdown h3 { font-size: 14px; }
+.markdown h4 { font-size: 13px; }
+.markdown p { margin: 6px 0; }
+.markdown strong { font-weight: 600; color: var(--stressText); }
+.markdown ul, .markdown ol { margin: 6px 0; padding-left: 22px; }
+.markdown li { margin: 2px 0; }
+.markdown li > ul, .markdown li > ol { margin: 2px 0; }
+.markdown code {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    padding: 0 4px;
+    background-color: var(--subSubBackground);
+    border: 1px solid var(--subBorder);
+}
+.markdown pre {
+    margin: 8px 0;
+    padding: 8px 10px;
+    overflow-x: auto;
+    background-color: var(--subSubBackground);
+    border: 1px solid var(--subBorder);
+}
+.markdown pre code { padding: 0; border: none; background: none; }
+.markdown blockquote {
+    margin: 8px 0;
+    padding: 2px 12px;
+    border-left: 3px solid var(--chosenWindowButtonBackground);
+    color: var(--subText);
+}
+.markdown hr { border: none; border-top: 1px solid var(--subBorder); margin: 12px 0; }
+.markdown table { border-collapse: collapse; margin: 8px 0; }
+.markdown th, .markdown td { border: 1px solid var(--subBorder); padding: 3px 10px; }
+.markdown th { font-weight: 400; color: var(--stressText); background-color: var(--subSubBackground); }
+.markdown .mdLink { color: var(--accent); cursor: pointer; }
+.markdown .mdLink:hover { text-decoration: underline; }
+.markdown .mdImage { color: var(--darkText); font-style: italic; }

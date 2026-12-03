@@ -1,0 +1,19 @@
+{
+    "name": "vmrm-sdk",
+    "version": "1.0.0",
+    "license": "MIT",
+    "type": "module",
+    "types": "vmrm.d.ts",
+    "bin": {
+        "vmrm-plugin": "cli.mjs"
+    },
+    "exports": {
+        ".": {
+            "types": "./vmrm.d.ts"
+        },
+        "./shared": {
+            "types": "./shared.d.mts",
+            "default": "./shared.mjs"
+        }
+    }
+}

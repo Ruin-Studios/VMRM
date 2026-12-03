@@ -1,0 +1,13 @@
+{
+  "id": "ruinblocks",
+  "name": "Ruin Blocks",
+  "version": "0.2.0",
+  "sdk": 1,
+  "main": "main.js",
+  "description": "New items for Ruin Blocks API blocks: textures at the right paths and sizes, plus the builder code.",
+  "page": "README.md",
+  "permissions": [
+    "registerNewItems",
+    "registerAiTools"
+  ]
+}

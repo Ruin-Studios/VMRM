@@ -1,0 +1,25 @@
+{
+  "id": "vmrm.default",
+  "name": "VMRM Default",
+  "version": "1.0.0",
+  "sdk": 1,
+  "main": "main.js",
+  "icon": "vmrm.png",
+  "description": "Default themes and Java Edition 1.20.1 resource pack project types",
+  "authors": [
+    "hina"
+  ],
+  "page": "page.md",
+  "permissions": [
+    "registerThemes",
+    "registerProjectTypes",
+    "readProjects",
+    "storage",
+    "exportFiles",
+    "registerPixelTools",
+    "registerBrushes",
+    "readMinecraft",
+    "modrinth",
+    "registerAssets"
+  ]
+}

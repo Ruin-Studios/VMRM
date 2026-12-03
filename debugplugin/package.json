@@ -1,0 +1,12 @@
+{
+  "name": "debugplugin",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vmrm-plugin build",
+    "deploy": "vmrm-plugin install",
+    "typecheck": "tsc"
+  }
+}

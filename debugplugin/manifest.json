@@ -1,0 +1,16 @@
+{
+  "id": "vmrm.debug",
+  "name": "VMRM Debug",
+  "version": "0.1.0",
+  "sdk": 1,
+  "main": "main.js",
+  "page": "README.md",
+  "description": "Developer tools: UI Icons project and sample content.",
+  "authors": [
+    "hina"
+  ],
+  "permissions": [
+    "registerProjectTypes",
+    "customizeUi"
+  ]
+}

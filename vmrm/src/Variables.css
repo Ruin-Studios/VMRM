@@ -1,0 +1,17 @@
+:root {
+  --primaryBackground: #263238;
+  --subBackground: #2b383f;
+  --subSubBackground: #27333a;
+  --decorationBackground: #131a1d;
+  --chosenWindowButtonBackground: #607D8B;
+  --accent: #80cbc4;
+  --danger: #ef5350;
+
+  --primaryBorder: #35454e;
+  --subBorder: #2f3c44;
+  --primaryText: #d6d6e4;
+  --subText: #bfbfca;
+  --darkText: #9191a8;
+  --stressText: #f7f7ff;
+  --windowButtonIcon: #dbe5f8;
+}
